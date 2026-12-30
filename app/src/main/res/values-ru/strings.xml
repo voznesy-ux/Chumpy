@@ -449,4 +449,10 @@
     <string name="connection_notification_speed">Живая скорость в уведомлении</string>
     <string name="connection_notification_speed_on">Показывать ↓ / ↑ в шторке, пока экран включён</string>
     <string name="connection_notification_speed_off">Только имя сервера и время работы в уведомлении VPN</string>
+    <string name="dns_title">DNS-сервер</string>
+    <string name="dns_default">Обычный</string>
+    <string name="dns_adguard_family">AdGuard Семейный</string>
+    <string name="dns_custom">Свои серверы</string>
+    <string name="dns_hint">IP-адреса через запятую. Пусто — обычный DNS.</string>
+    <string name="dns_invalid">Нужны только IP-адреса, без ссылок и доменов</string>
 </resources>

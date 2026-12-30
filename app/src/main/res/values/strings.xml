@@ -450,4 +450,10 @@
     <string name="connection_notification_speed">Live speed in notification</string>
     <string name="connection_notification_speed_on">Showing ↓ / ↑ speed while the screen is on</string>
     <string name="connection_notification_speed_off">Only server name and uptime in the VPN notification</string>
+    <string name="dns_title">DNS server</string>
+    <string name="dns_default">Default</string>
+    <string name="dns_adguard_family">AdGuard Family</string>
+    <string name="dns_custom">Your own servers</string>
+    <string name="dns_hint">IP addresses, comma-separated. Empty means the default.</string>
+    <string name="dns_invalid">Enter IP addresses only, not links or host names</string>
 </resources>

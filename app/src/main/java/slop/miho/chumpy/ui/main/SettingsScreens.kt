@@ -63,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.rememberTextMeasurer
+import slop.miho.chumpy.ui.components.DnsRow
 import slop.miho.chumpy.ui.components.controllerWindowInput
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -814,6 +815,14 @@ fun ConnectionScreen(
                     onChange = { enabled ->
                         onChangeConnection { it.copy(autoPing = enabled, pingOnNetworkChange = enabled) }
                     },
+                )
+            },
+        )
+        SettingsGroup(
+            {
+                DnsRow(
+                    value = connection.dnsServers,
+                    onChange = { servers -> onChangeConnection { it.copy(dnsServers = servers) } },
                 )
             },
         )

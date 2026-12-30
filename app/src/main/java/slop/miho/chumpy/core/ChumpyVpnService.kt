@@ -33,6 +33,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import slop.miho.chumpy.MainActivity
 import slop.miho.chumpy.R
+import slop.miho.chumpy.data.DnsServers
 import slop.miho.chumpy.data.AtomicSnapshot
 import slop.miho.chumpy.data.ConnectionStore
 import slop.miho.chumpy.data.PerAppMode
@@ -749,7 +750,12 @@ class ChumpyVpnService : VpnService() {
                 }
                 closeTun()
                 closeKeptTun()
-                val tun = establishTun(connection.perAppMode, connection.bypassedApps, connection.bypassLan)
+                val tun = establishTun(
+                    connection.perAppMode,
+                    connection.bypassedApps,
+                    connection.bypassLan,
+                    DnsServers.resolve(connection.dnsServers),
+                )
                     ?: throw IllegalStateException(getString(R.string.error_tun_creation))
                 tunInterface = tun
                 XrayCore.startLoop(config, tun.fd)?.let { throw it }
@@ -962,7 +968,12 @@ class ChumpyVpnService : VpnService() {
         }
     }
 
-    private fun establishTun(mode: PerAppMode, packages: Set<String>, bypassLan: Boolean): ParcelFileDescriptor? {
+    private fun establishTun(
+        mode: PerAppMode,
+        packages: Set<String>,
+        bypassLan: Boolean,
+        dnsServers: List<String>,
+    ): ParcelFileDescriptor? {
         val builder = Builder()
             .setMtu(TUN_MTU)
             .addAddress(TUN_ADDRESS, TUN_PREFIX)
@@ -977,8 +988,7 @@ class ChumpyVpnService : VpnService() {
                     addRoute("::", 0)
                 }
             }
-            .addDnsServer("1.1.1.1")
-            .addDnsServer("8.8.8.8")
+            .apply { dnsServers.forEach { addDnsServer(it) } }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             builder.setMetered(false)
         }

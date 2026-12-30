@@ -59,6 +59,7 @@ import slop.miho.chumpy.core.TunnelStatus
 import slop.miho.chumpy.core.UpdateIntents
 import slop.miho.chumpy.core.UpdateNotifier
 import slop.miho.chumpy.core.UpdateRequests
+import slop.miho.chumpy.data.DnsServers
 import slop.miho.chumpy.data.ConnectionSettings
 import slop.miho.chumpy.data.ConnectionStore
 import slop.miho.chumpy.data.DailyTraffic
@@ -689,7 +690,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val bypassChanged = previous.bypassedApps != current.bypassedApps ||
                     previous.perAppEnabled != current.perAppEnabled ||
                     previous.perAppOnly != current.perAppOnly ||
-                    previous.bypassLan != current.bypassLan
+                    previous.bypassLan != current.bypassLan ||
+                    DnsServers.resolve(previous.dnsServers) != DnsServers.resolve(current.dnsServers)
                 // The custom lists are part of the config itself — a write from their own
                 // screen reloads the running tunnel in place, like the mode's tile does.
                 val customChanged = previous.customRouting != current.customRouting &&

@@ -89,6 +89,8 @@ data class ConnectionSettings(
      * everything again. The core reads it fresh off disk when a tunnel starts.
      */
     val bypassLan: Boolean = true,
+    /** The tunnel's DNS servers as typed; blank means [DnsServers.DEFAULT]. */
+    val dnsServers: String = "",
     val randomLocalPort: Boolean = true,
     val localProxyPort: Int = XrayConfigBuilder.LOCAL_SOCKS_PORT,
     /** Live download/upload speed in the persistent VPN notification while the screen is on. */
@@ -174,6 +176,7 @@ object ConnectionStore {
             perAppOnly = json.optBoolean(KEY_PER_APP_ONLY, false),
             autoReconnect = json.optBoolean(KEY_AUTO_RECONNECT, false),
             bypassLan = json.optBoolean(KEY_BYPASS_LAN, true),
+            dnsServers = json.optString("dns_servers"),
             customRouting = json.optJSONObject(KEY_CUSTOM_ROUTING)?.let(::customRoutingFromJson)
                 ?: CustomRouting(),
             randomLocalPort = json.optBoolean("random_local_port", true),
@@ -211,6 +214,7 @@ object ConnectionStore {
             .put(KEY_PER_APP_ONLY, settings.perAppOnly)
             .put(KEY_AUTO_RECONNECT, settings.autoReconnect)
             .put(KEY_BYPASS_LAN, settings.bypassLan)
+            .put("dns_servers", settings.dnsServers)
             .put(KEY_CUSTOM_ROUTING, customRoutingToJson(settings.customRouting))
             .put("random_local_port", settings.randomLocalPort)
             .put("local_proxy_port", settings.localProxyPort)
@@ -244,6 +248,7 @@ object ConnectionStore {
             perAppOnly = prefs.getBoolean(KEY_PER_APP_ONLY, false),
             autoReconnect = prefs.getBoolean(KEY_AUTO_RECONNECT, false),
             bypassLan = prefs.getBoolean(KEY_BYPASS_LAN, true),
+            dnsServers = prefs.getString("dns_servers", "").orEmpty(),
             customRouting = prefs.getString(KEY_CUSTOM_ROUTING, null)
                 ?.let { runCatching { customRoutingFromJson(JSONObject(it)) }.getOrNull() }
                 ?: CustomRouting(),
@@ -278,6 +283,7 @@ object ConnectionStore {
             .putBoolean(KEY_PER_APP_ONLY, settings.perAppOnly)
             .putBoolean(KEY_AUTO_RECONNECT, settings.autoReconnect)
             .putBoolean(KEY_BYPASS_LAN, settings.bypassLan)
+            .putString("dns_servers", settings.dnsServers)
             .putString(KEY_CUSTOM_ROUTING, customRoutingToJson(settings.customRouting).toString())
             .putBoolean("random_local_port", settings.randomLocalPort)
             .putInt("local_proxy_port", settings.localProxyPort)
